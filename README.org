@@ -2998,6 +2998,8 @@ ECA is LSP protocol for llms
     (setenv "OPENAI_API_KEY" my/llm-openai-key))
   (when (boundp 'my/llm-deepseek-key)
     (setenv "DEEPSEEK_API_KEY" my/llm-deepseek-key))
+  :hook
+  ((eca-chat-mode eca-chat-compose-mode) . (lambda () (completion-preview-mode -1)))
   )
 #+end_src
 
